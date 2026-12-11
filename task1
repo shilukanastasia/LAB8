@@ -1,0 +1,40 @@
+#include <iostream>
+#include <clocale>
+using namespace std;
+int main()
+{
+    setlocale(LC_ALL, "Russian");
+    int a[100], n;
+    cout << "Введите количество парковок: ";
+    cin >> n;
+    cout << "Введите количество свободных мест на каждой парковке (0...100):" << endl;
+    for (int i = 0; i < n; i++)
+        cin >> a[i];
+    int count = 0, max = a[0], sum = 0, positive = 0;
+    for (int i = 0; i < n; i++)
+    {
+        if (a[i] == 0)
+            count = count + 1;
+        if (a[i] > max)
+            max = a[i];
+        if (a[i] > 0)
+        {
+            sum = sum + a[i];
+            positive = positive + 1;
+        }
+    }
+    cout << "Полностью занятых парковок: " << count << endl;
+    cout << "Максимальное количество свободных мест: " << max << endl;
+    cout << "Индексы парковок с максимальным количеством мест: ";
+    for (int i = 0; i < n; i++)
+    {
+        if (a[i] == max)
+            cout << i << " ";
+    }
+    cout << endl;
+    if (positive > 0)
+        cout << "Среднее количество свободных мест: " << (double)sum / positive << endl;
+    else
+        cout << "Нет парковок с положительным количеством свободных мест." << endl;
+    return 0;
+}
