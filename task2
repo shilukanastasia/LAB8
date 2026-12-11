@@ -1,0 +1,46 @@
+
+#include <iostream>
+#include <clocale>
+using namespace std;
+int main()
+{
+    setlocale(LC_ALL, "Russian");
+    int a[4][4];
+    for (int i = 0; i < 4; i++)
+    {
+        cout << "Введите количество свободных мест на " << i + 1 << " этаже:" << endl;
+        for (int j = 0; j < 4; j++)
+        {
+            cout << "Секция " << j + 1 << ": ";
+            cin >> a[i][j];
+        }
+    }
+    int min = 10000, c = 0;
+    for (int i = 0; i < 4; i++)
+    {
+        int sum = 0;
+        for (int j = 0; j < 4; j++)
+            sum = sum + a[i][j];
+        cout << "Всего свободных мест на этаже " << i + 1 << ": " << sum << endl;
+        if (sum < min)
+        {
+            min = sum;
+            c = i;
+        }
+    }
+    cout << "Этаж с наименьшим количеством свободных мест: " << c + 1 << endl;
+    for (int j = 0; j < 4; j++)
+    {
+        int sum = 0, b = 0;
+        for (int i = 0; i < 4; i++)
+        {
+            sum = sum + a[i][j];
+            if (a[i][j] == 0)
+                b = 1;
+        }
+        cout << "Всего свободных мест в секции " << j + 1 << ": " << sum << endl;
+        if (b == 1)
+            cout << "В секции " << j + 1 << " есть этаж без свободных мест." << endl;
+    }
+    return 0;
+}
