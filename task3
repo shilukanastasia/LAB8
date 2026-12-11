@@ -1,0 +1,29 @@
+
+#include <iostream>
+#include <clocale>
+using namespace std;
+int countAlmostFull(const int a[], int n)
+{
+    int count = 0;
+    for (int i = 0; i < n - 1; i++)
+    {
+        if (a[i] > 5 && a[i + 1] > 5)
+            count = count + 1;
+    }
+    return count;
+}
+int main()
+{
+    setlocale(LC_ALL, "Russian");
+    int a[100], n;
+    cout << "Введите количество парковок: ";
+    cin >> n;
+    cout << "Введите количество свободных мест на каждой парковке (от 0 до 100):" << endl;
+    for (int i = 0; i < n; i++)
+    {
+        cout << "Парковка " << i + 1 << ": ";
+        cin >> a[i];
+    }
+    cout << "Количество соседних пар парковок: " << countAlmostFull(a, n) << endl;
+    return 0;
+}
